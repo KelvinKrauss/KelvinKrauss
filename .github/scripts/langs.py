@@ -42,7 +42,8 @@ def totals():
 def render(data):
     total = sum(data.values())
     rows = sorted(data.items(), key=lambda x: -x[1])
-    top, rest = rows[:TOP], sum(v for _, v in rows[TOP:])
+    top = [r for r in rows[:TOP] if r[1] / total >= 0.01]
+    rest = total - sum(v for _, v in top)
     if rest:
         top.append(("Other", rest))
     font = base64.b64encode(open(os.path.join(ROOT, "assets", "fonts", "ShareTechMono.woff2"), "rb").read()).decode()
